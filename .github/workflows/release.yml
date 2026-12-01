@@ -1,0 +1,58 @@
+name: Publish Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build clean release ZIP
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          PKG="StudioOne-EasyRemote-${TAG}"
+          mkdir -p "dist/${PKG}"
+          cp -r server.py game_overlay.py setup.py config.example.json requirements.txt README.md LICENSE device web scripts docs "dist/${PKG}/"
+          (cd dist && zip -r "../${PKG}.zip" "${PKG}")
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          PKG="StudioOne-EasyRemote-${TAG}.zip"
+          python3 - <<'PY'
+          import os, textwrap
+          tag = os.environ["TAG"]
+          notes = textwrap.dedent(f"""\
+            ## StudioOne-EasyRemote {tag}
+
+            专为 **PreSonus Studio One 6 / 7 / 8** 与 **Fender Studio Pro** 声卡机架打造的零焦点抢占无线控制台 + 游戏悬浮顶栏。
+
+            ### 本次发布亮点
+            - **一键环境检测与自动安装 (`scripts\\一键环境检测与安装.bat`)**：自动检测 Python / Pillow、`loopMIDI` 虚拟 MIDI 驱动（支持 `winget` 一键安装），并自动识别 Studio One 6/7/8 与 Fender Studio Pro 安装目录写入 32 轨控制面。
+            - **Windows 游戏无边框悬浮顶栏 (`scripts\\启动游戏悬浮顶栏.vbs`)**：纯 Win32 原生分层顶置窗口，零注入、零焦点抢占，适配《无畏契约》等全屏窗口化游戏；支持自由拖拽记忆位置、空闲自动半透明与迷你胶囊折叠。
+            - **iPad / 手机局域网控制台 (`web/index.html`)**：三套磨砂玻璃主题、0 dB 精准校准音量推子、内放（别人听到）大开关与互斥人声切换。
+            - **32 轨智能识别与轨道管理**：自动区分伴奏 / 人声 / FX 混响总线，支持搜索、手动隐藏或强制显示任意轨道，以及自定义绑定任意轨道 Send 1 / Send 2 作为内放开关。
+
+            ### 小白快速安装（无需懂 Git）
+            1. 下载下方附件 **`StudioOne-EasyRemote-{tag}.zip`** 并解压到任意文件夹；
+            2. 双击 **`scripts\\一键环境检测与安装.bat`** 完成环境检测与 DAW 控制面写入；
+            3. 先双击 **`scripts\\启动控制台服务.bat`**，再重启 Studio One / Fender Studio Pro，在「外部设备」中添加 `Custom -> StudioOneRackRemote`（收发均选 `StudioOneRackRemote`）即可使用！
+          """)
+          with open("release_notes.md", "w", encoding="utf-8") as f:
+              f.write(notes)
+          PY
+          gh release create "${TAG}" "${PKG}" \
+            --title "StudioOne-EasyRemote ${TAG}" \
+            --notes-file release_notes.md \
+            --latest
