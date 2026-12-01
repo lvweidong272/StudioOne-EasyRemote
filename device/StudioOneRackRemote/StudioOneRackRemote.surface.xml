@@ -1,0 +1,372 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ControlSurface>
+
+	<Controls>
+		<!-- 32-Channel Universal Mapping using explicit MIDI channels 0..6 -->
+
+		<!-- Track Input Monitor (CH 0, CC 0..31) -->
+		<Control name="monitor[0]" options="transmit receive"><MidiMessage status="#B0" channel="0" address="0"/></Control>
+		<Control name="monitor[1]" options="transmit receive"><MidiMessage status="#B0" channel="0" address="1"/></Control>
+		<Control name="monitor[2]" options="transmit receive"><MidiMessage status="#B0" channel="0" address="2"/></Control>
+		<Control name="monitor[3]" options="transmit receive"><MidiMessage status="#B0" channel="0" address="3"/></Control>
+		<Control name="monitor[4]" options="transmit receive"><MidiMessage status="#B0" channel="0" address="4"/></Control>
+		<Control name="monitor[5]" options="transmit receive"><MidiMessage status="#B0" channel="0" address="5"/></Control>
+		<Control name="monitor[6]" options="transmit receive"><MidiMessage status="#B0" channel="0" address="6"/></Control>
+		<Control name="monitor[7]" options="transmit receive"><MidiMessage status="#B0" channel="0" address="7"/></Control>
+		<Control name="monitor[8]" options="transmit receive"><MidiMessage status="#B0" channel="0" address="8"/></Control>
+		<Control name="monitor[9]" options="transmit receive"><MidiMessage status="#B0" channel="0" address="9"/></Control>
+		<Control name="monitor[10]" options="transmit receive"><MidiMessage status="#B0" channel="0" address="10"/></Control>
+		<Control name="monitor[11]" options="transmit receive"><MidiMessage status="#B0" channel="0" address="11"/></Control>
+		<Control name="monitor[12]" options="transmit receive"><MidiMessage status="#B0" channel="0" address="12"/></Control>
+		<Control name="monitor[13]" options="transmit receive"><MidiMessage status="#B0" channel="0" address="13"/></Control>
+		<Control name="monitor[14]" options="transmit receive"><MidiMessage status="#B0" channel="0" address="14"/></Control>
+		<Control name="monitor[15]" options="transmit receive"><MidiMessage status="#B0" channel="0" address="15"/></Control>
+		<Control name="monitor[16]" options="transmit receive"><MidiMessage status="#B0" channel="0" address="16"/></Control>
+		<Control name="monitor[17]" options="transmit receive"><MidiMessage status="#B0" channel="0" address="17"/></Control>
+		<Control name="monitor[18]" options="transmit receive"><MidiMessage status="#B0" channel="0" address="18"/></Control>
+		<Control name="monitor[19]" options="transmit receive"><MidiMessage status="#B0" channel="0" address="19"/></Control>
+		<Control name="monitor[20]" options="transmit receive"><MidiMessage status="#B0" channel="0" address="20"/></Control>
+		<Control name="monitor[21]" options="transmit receive"><MidiMessage status="#B0" channel="0" address="21"/></Control>
+		<Control name="monitor[22]" options="transmit receive"><MidiMessage status="#B0" channel="0" address="22"/></Control>
+		<Control name="monitor[23]" options="transmit receive"><MidiMessage status="#B0" channel="0" address="23"/></Control>
+		<Control name="monitor[24]" options="transmit receive"><MidiMessage status="#B0" channel="0" address="24"/></Control>
+		<Control name="monitor[25]" options="transmit receive"><MidiMessage status="#B0" channel="0" address="25"/></Control>
+		<Control name="monitor[26]" options="transmit receive"><MidiMessage status="#B0" channel="0" address="26"/></Control>
+		<Control name="monitor[27]" options="transmit receive"><MidiMessage status="#B0" channel="0" address="27"/></Control>
+		<Control name="monitor[28]" options="transmit receive"><MidiMessage status="#B0" channel="0" address="28"/></Control>
+		<Control name="monitor[29]" options="transmit receive"><MidiMessage status="#B0" channel="0" address="29"/></Control>
+		<Control name="monitor[30]" options="transmit receive"><MidiMessage status="#B0" channel="0" address="30"/></Control>
+		<Control name="monitor[31]" options="transmit receive"><MidiMessage status="#B0" channel="0" address="31"/></Control>
+
+		<!-- Track Mute (CH 1, CC 0..31) -->
+		<Control name="mute[0]" options="transmit receive"><MidiMessage status="#B0" channel="1" address="0"/></Control>
+		<Control name="mute[1]" options="transmit receive"><MidiMessage status="#B0" channel="1" address="1"/></Control>
+		<Control name="mute[2]" options="transmit receive"><MidiMessage status="#B0" channel="1" address="2"/></Control>
+		<Control name="mute[3]" options="transmit receive"><MidiMessage status="#B0" channel="1" address="3"/></Control>
+		<Control name="mute[4]" options="transmit receive"><MidiMessage status="#B0" channel="1" address="4"/></Control>
+		<Control name="mute[5]" options="transmit receive"><MidiMessage status="#B0" channel="1" address="5"/></Control>
+		<Control name="mute[6]" options="transmit receive"><MidiMessage status="#B0" channel="1" address="6"/></Control>
+		<Control name="mute[7]" options="transmit receive"><MidiMessage status="#B0" channel="1" address="7"/></Control>
+		<Control name="mute[8]" options="transmit receive"><MidiMessage status="#B0" channel="1" address="8"/></Control>
+		<Control name="mute[9]" options="transmit receive"><MidiMessage status="#B0" channel="1" address="9"/></Control>
+		<Control name="mute[10]" options="transmit receive"><MidiMessage status="#B0" channel="1" address="10"/></Control>
+		<Control name="mute[11]" options="transmit receive"><MidiMessage status="#B0" channel="1" address="11"/></Control>
+		<Control name="mute[12]" options="transmit receive"><MidiMessage status="#B0" channel="1" address="12"/></Control>
+		<Control name="mute[13]" options="transmit receive"><MidiMessage status="#B0" channel="1" address="13"/></Control>
+		<Control name="mute[14]" options="transmit receive"><MidiMessage status="#B0" channel="1" address="14"/></Control>
+		<Control name="mute[15]" options="transmit receive"><MidiMessage status="#B0" channel="1" address="15"/></Control>
+		<Control name="mute[16]" options="transmit receive"><MidiMessage status="#B0" channel="1" address="16"/></Control>
+		<Control name="mute[17]" options="transmit receive"><MidiMessage status="#B0" channel="1" address="17"/></Control>
+		<Control name="mute[18]" options="transmit receive"><MidiMessage status="#B0" channel="1" address="18"/></Control>
+		<Control name="mute[19]" options="transmit receive"><MidiMessage status="#B0" channel="1" address="19"/></Control>
+		<Control name="mute[20]" options="transmit receive"><MidiMessage status="#B0" channel="1" address="20"/></Control>
+		<Control name="mute[21]" options="transmit receive"><MidiMessage status="#B0" channel="1" address="21"/></Control>
+		<Control name="mute[22]" options="transmit receive"><MidiMessage status="#B0" channel="1" address="22"/></Control>
+		<Control name="mute[23]" options="transmit receive"><MidiMessage status="#B0" channel="1" address="23"/></Control>
+		<Control name="mute[24]" options="transmit receive"><MidiMessage status="#B0" channel="1" address="24"/></Control>
+		<Control name="mute[25]" options="transmit receive"><MidiMessage status="#B0" channel="1" address="25"/></Control>
+		<Control name="mute[26]" options="transmit receive"><MidiMessage status="#B0" channel="1" address="26"/></Control>
+		<Control name="mute[27]" options="transmit receive"><MidiMessage status="#B0" channel="1" address="27"/></Control>
+		<Control name="mute[28]" options="transmit receive"><MidiMessage status="#B0" channel="1" address="28"/></Control>
+		<Control name="mute[29]" options="transmit receive"><MidiMessage status="#B0" channel="1" address="29"/></Control>
+		<Control name="mute[30]" options="transmit receive"><MidiMessage status="#B0" channel="1" address="30"/></Control>
+		<Control name="mute[31]" options="transmit receive"><MidiMessage status="#B0" channel="1" address="31"/></Control>
+
+		<!-- Track Volume Fader (CH 2, CC 0..31) -->
+		<Control name="volume[0]" options="transmit receive"><MidiMessage status="#B0" channel="2" address="0"/></Control>
+		<Control name="volume[1]" options="transmit receive"><MidiMessage status="#B0" channel="2" address="1"/></Control>
+		<Control name="volume[2]" options="transmit receive"><MidiMessage status="#B0" channel="2" address="2"/></Control>
+		<Control name="volume[3]" options="transmit receive"><MidiMessage status="#B0" channel="2" address="3"/></Control>
+		<Control name="volume[4]" options="transmit receive"><MidiMessage status="#B0" channel="2" address="4"/></Control>
+		<Control name="volume[5]" options="transmit receive"><MidiMessage status="#B0" channel="2" address="5"/></Control>
+		<Control name="volume[6]" options="transmit receive"><MidiMessage status="#B0" channel="2" address="6"/></Control>
+		<Control name="volume[7]" options="transmit receive"><MidiMessage status="#B0" channel="2" address="7"/></Control>
+		<Control name="volume[8]" options="transmit receive"><MidiMessage status="#B0" channel="2" address="8"/></Control>
+		<Control name="volume[9]" options="transmit receive"><MidiMessage status="#B0" channel="2" address="9"/></Control>
+		<Control name="volume[10]" options="transmit receive"><MidiMessage status="#B0" channel="2" address="10"/></Control>
+		<Control name="volume[11]" options="transmit receive"><MidiMessage status="#B0" channel="2" address="11"/></Control>
+		<Control name="volume[12]" options="transmit receive"><MidiMessage status="#B0" channel="2" address="12"/></Control>
+		<Control name="volume[13]" options="transmit receive"><MidiMessage status="#B0" channel="2" address="13"/></Control>
+		<Control name="volume[14]" options="transmit receive"><MidiMessage status="#B0" channel="2" address="14"/></Control>
+		<Control name="volume[15]" options="transmit receive"><MidiMessage status="#B0" channel="2" address="15"/></Control>
+		<Control name="volume[16]" options="transmit receive"><MidiMessage status="#B0" channel="2" address="16"/></Control>
+		<Control name="volume[17]" options="transmit receive"><MidiMessage status="#B0" channel="2" address="17"/></Control>
+		<Control name="volume[18]" options="transmit receive"><MidiMessage status="#B0" channel="2" address="18"/></Control>
+		<Control name="volume[19]" options="transmit receive"><MidiMessage status="#B0" channel="2" address="19"/></Control>
+		<Control name="volume[20]" options="transmit receive"><MidiMessage status="#B0" channel="2" address="20"/></Control>
+		<Control name="volume[21]" options="transmit receive"><MidiMessage status="#B0" channel="2" address="21"/></Control>
+		<Control name="volume[22]" options="transmit receive"><MidiMessage status="#B0" channel="2" address="22"/></Control>
+		<Control name="volume[23]" options="transmit receive"><MidiMessage status="#B0" channel="2" address="23"/></Control>
+		<Control name="volume[24]" options="transmit receive"><MidiMessage status="#B0" channel="2" address="24"/></Control>
+		<Control name="volume[25]" options="transmit receive"><MidiMessage status="#B0" channel="2" address="25"/></Control>
+		<Control name="volume[26]" options="transmit receive"><MidiMessage status="#B0" channel="2" address="26"/></Control>
+		<Control name="volume[27]" options="transmit receive"><MidiMessage status="#B0" channel="2" address="27"/></Control>
+		<Control name="volume[28]" options="transmit receive"><MidiMessage status="#B0" channel="2" address="28"/></Control>
+		<Control name="volume[29]" options="transmit receive"><MidiMessage status="#B0" channel="2" address="29"/></Control>
+		<Control name="volume[30]" options="transmit receive"><MidiMessage status="#B0" channel="2" address="30"/></Control>
+		<Control name="volume[31]" options="transmit receive"><MidiMessage status="#B0" channel="2" address="31"/></Control>
+
+		<!-- Send Slot 0 Mute (CH 3, CC 0..31) -->
+		<Control name="send0Mute[0]" options="transmit receive"><MidiMessage status="#B0" channel="3" address="0"/></Control>
+		<Control name="send0Mute[1]" options="transmit receive"><MidiMessage status="#B0" channel="3" address="1"/></Control>
+		<Control name="send0Mute[2]" options="transmit receive"><MidiMessage status="#B0" channel="3" address="2"/></Control>
+		<Control name="send0Mute[3]" options="transmit receive"><MidiMessage status="#B0" channel="3" address="3"/></Control>
+		<Control name="send0Mute[4]" options="transmit receive"><MidiMessage status="#B0" channel="3" address="4"/></Control>
+		<Control name="send0Mute[5]" options="transmit receive"><MidiMessage status="#B0" channel="3" address="5"/></Control>
+		<Control name="send0Mute[6]" options="transmit receive"><MidiMessage status="#B0" channel="3" address="6"/></Control>
+		<Control name="send0Mute[7]" options="transmit receive"><MidiMessage status="#B0" channel="3" address="7"/></Control>
+		<Control name="send0Mute[8]" options="transmit receive"><MidiMessage status="#B0" channel="3" address="8"/></Control>
+		<Control name="send0Mute[9]" options="transmit receive"><MidiMessage status="#B0" channel="3" address="9"/></Control>
+		<Control name="send0Mute[10]" options="transmit receive"><MidiMessage status="#B0" channel="3" address="10"/></Control>
+		<Control name="send0Mute[11]" options="transmit receive"><MidiMessage status="#B0" channel="3" address="11"/></Control>
+		<Control name="send0Mute[12]" options="transmit receive"><MidiMessage status="#B0" channel="3" address="12"/></Control>
+		<Control name="send0Mute[13]" options="transmit receive"><MidiMessage status="#B0" channel="3" address="13"/></Control>
+		<Control name="send0Mute[14]" options="transmit receive"><MidiMessage status="#B0" channel="3" address="14"/></Control>
+		<Control name="send0Mute[15]" options="transmit receive"><MidiMessage status="#B0" channel="3" address="15"/></Control>
+		<Control name="send0Mute[16]" options="transmit receive"><MidiMessage status="#B0" channel="3" address="16"/></Control>
+		<Control name="send0Mute[17]" options="transmit receive"><MidiMessage status="#B0" channel="3" address="17"/></Control>
+		<Control name="send0Mute[18]" options="transmit receive"><MidiMessage status="#B0" channel="3" address="18"/></Control>
+		<Control name="send0Mute[19]" options="transmit receive"><MidiMessage status="#B0" channel="3" address="19"/></Control>
+		<Control name="send0Mute[20]" options="transmit receive"><MidiMessage status="#B0" channel="3" address="20"/></Control>
+		<Control name="send0Mute[21]" options="transmit receive"><MidiMessage status="#B0" channel="3" address="21"/></Control>
+		<Control name="send0Mute[22]" options="transmit receive"><MidiMessage status="#B0" channel="3" address="22"/></Control>
+		<Control name="send0Mute[23]" options="transmit receive"><MidiMessage status="#B0" channel="3" address="23"/></Control>
+		<Control name="send0Mute[24]" options="transmit receive"><MidiMessage status="#B0" channel="3" address="24"/></Control>
+		<Control name="send0Mute[25]" options="transmit receive"><MidiMessage status="#B0" channel="3" address="25"/></Control>
+		<Control name="send0Mute[26]" options="transmit receive"><MidiMessage status="#B0" channel="3" address="26"/></Control>
+		<Control name="send0Mute[27]" options="transmit receive"><MidiMessage status="#B0" channel="3" address="27"/></Control>
+		<Control name="send0Mute[28]" options="transmit receive"><MidiMessage status="#B0" channel="3" address="28"/></Control>
+		<Control name="send0Mute[29]" options="transmit receive"><MidiMessage status="#B0" channel="3" address="29"/></Control>
+		<Control name="send0Mute[30]" options="transmit receive"><MidiMessage status="#B0" channel="3" address="30"/></Control>
+		<Control name="send0Mute[31]" options="transmit receive"><MidiMessage status="#B0" channel="3" address="31"/></Control>
+
+		<!-- Send Slot 1 Mute (CH 4, CC 0..31) -->
+		<Control name="send1Mute[0]" options="transmit receive"><MidiMessage status="#B0" channel="4" address="0"/></Control>
+		<Control name="send1Mute[1]" options="transmit receive"><MidiMessage status="#B0" channel="4" address="1"/></Control>
+		<Control name="send1Mute[2]" options="transmit receive"><MidiMessage status="#B0" channel="4" address="2"/></Control>
+		<Control name="send1Mute[3]" options="transmit receive"><MidiMessage status="#B0" channel="4" address="3"/></Control>
+		<Control name="send1Mute[4]" options="transmit receive"><MidiMessage status="#B0" channel="4" address="4"/></Control>
+		<Control name="send1Mute[5]" options="transmit receive"><MidiMessage status="#B0" channel="4" address="5"/></Control>
+		<Control name="send1Mute[6]" options="transmit receive"><MidiMessage status="#B0" channel="4" address="6"/></Control>
+		<Control name="send1Mute[7]" options="transmit receive"><MidiMessage status="#B0" channel="4" address="7"/></Control>
+		<Control name="send1Mute[8]" options="transmit receive"><MidiMessage status="#B0" channel="4" address="8"/></Control>
+		<Control name="send1Mute[9]" options="transmit receive"><MidiMessage status="#B0" channel="4" address="9"/></Control>
+		<Control name="send1Mute[10]" options="transmit receive"><MidiMessage status="#B0" channel="4" address="10"/></Control>
+		<Control name="send1Mute[11]" options="transmit receive"><MidiMessage status="#B0" channel="4" address="11"/></Control>
+		<Control name="send1Mute[12]" options="transmit receive"><MidiMessage status="#B0" channel="4" address="12"/></Control>
+		<Control name="send1Mute[13]" options="transmit receive"><MidiMessage status="#B0" channel="4" address="13"/></Control>
+		<Control name="send1Mute[14]" options="transmit receive"><MidiMessage status="#B0" channel="4" address="14"/></Control>
+		<Control name="send1Mute[15]" options="transmit receive"><MidiMessage status="#B0" channel="4" address="15"/></Control>
+		<Control name="send1Mute[16]" options="transmit receive"><MidiMessage status="#B0" channel="4" address="16"/></Control>
+		<Control name="send1Mute[17]" options="transmit receive"><MidiMessage status="#B0" channel="4" address="17"/></Control>
+		<Control name="send1Mute[18]" options="transmit receive"><MidiMessage status="#B0" channel="4" address="18"/></Control>
+		<Control name="send1Mute[19]" options="transmit receive"><MidiMessage status="#B0" channel="4" address="19"/></Control>
+		<Control name="send1Mute[20]" options="transmit receive"><MidiMessage status="#B0" channel="4" address="20"/></Control>
+		<Control name="send1Mute[21]" options="transmit receive"><MidiMessage status="#B0" channel="4" address="21"/></Control>
+		<Control name="send1Mute[22]" options="transmit receive"><MidiMessage status="#B0" channel="4" address="22"/></Control>
+		<Control name="send1Mute[23]" options="transmit receive"><MidiMessage status="#B0" channel="4" address="23"/></Control>
+		<Control name="send1Mute[24]" options="transmit receive"><MidiMessage status="#B0" channel="4" address="24"/></Control>
+		<Control name="send1Mute[25]" options="transmit receive"><MidiMessage status="#B0" channel="4" address="25"/></Control>
+		<Control name="send1Mute[26]" options="transmit receive"><MidiMessage status="#B0" channel="4" address="26"/></Control>
+		<Control name="send1Mute[27]" options="transmit receive"><MidiMessage status="#B0" channel="4" address="27"/></Control>
+		<Control name="send1Mute[28]" options="transmit receive"><MidiMessage status="#B0" channel="4" address="28"/></Control>
+		<Control name="send1Mute[29]" options="transmit receive"><MidiMessage status="#B0" channel="4" address="29"/></Control>
+		<Control name="send1Mute[30]" options="transmit receive"><MidiMessage status="#B0" channel="4" address="30"/></Control>
+		<Control name="send1Mute[31]" options="transmit receive"><MidiMessage status="#B0" channel="4" address="31"/></Control>
+
+		<!-- Send Slot 0 Level (CH 5, CC 0..31) -->
+		<Control name="send0Level[0]" options="transmit receive"><MidiMessage status="#B0" channel="5" address="0"/></Control>
+		<Control name="send0Level[1]" options="transmit receive"><MidiMessage status="#B0" channel="5" address="1"/></Control>
+		<Control name="send0Level[2]" options="transmit receive"><MidiMessage status="#B0" channel="5" address="2"/></Control>
+		<Control name="send0Level[3]" options="transmit receive"><MidiMessage status="#B0" channel="5" address="3"/></Control>
+		<Control name="send0Level[4]" options="transmit receive"><MidiMessage status="#B0" channel="5" address="4"/></Control>
+		<Control name="send0Level[5]" options="transmit receive"><MidiMessage status="#B0" channel="5" address="5"/></Control>
+		<Control name="send0Level[6]" options="transmit receive"><MidiMessage status="#B0" channel="5" address="6"/></Control>
+		<Control name="send0Level[7]" options="transmit receive"><MidiMessage status="#B0" channel="5" address="7"/></Control>
+		<Control name="send0Level[8]" options="transmit receive"><MidiMessage status="#B0" channel="5" address="8"/></Control>
+		<Control name="send0Level[9]" options="transmit receive"><MidiMessage status="#B0" channel="5" address="9"/></Control>
+		<Control name="send0Level[10]" options="transmit receive"><MidiMessage status="#B0" channel="5" address="10"/></Control>
+		<Control name="send0Level[11]" options="transmit receive"><MidiMessage status="#B0" channel="5" address="11"/></Control>
+		<Control name="send0Level[12]" options="transmit receive"><MidiMessage status="#B0" channel="5" address="12"/></Control>
+		<Control name="send0Level[13]" options="transmit receive"><MidiMessage status="#B0" channel="5" address="13"/></Control>
+		<Control name="send0Level[14]" options="transmit receive"><MidiMessage status="#B0" channel="5" address="14"/></Control>
+		<Control name="send0Level[15]" options="transmit receive"><MidiMessage status="#B0" channel="5" address="15"/></Control>
+		<Control name="send0Level[16]" options="transmit receive"><MidiMessage status="#B0" channel="5" address="16"/></Control>
+		<Control name="send0Level[17]" options="transmit receive"><MidiMessage status="#B0" channel="5" address="17"/></Control>
+		<Control name="send0Level[18]" options="transmit receive"><MidiMessage status="#B0" channel="5" address="18"/></Control>
+		<Control name="send0Level[19]" options="transmit receive"><MidiMessage status="#B0" channel="5" address="19"/></Control>
+		<Control name="send0Level[20]" options="transmit receive"><MidiMessage status="#B0" channel="5" address="20"/></Control>
+		<Control name="send0Level[21]" options="transmit receive"><MidiMessage status="#B0" channel="5" address="21"/></Control>
+		<Control name="send0Level[22]" options="transmit receive"><MidiMessage status="#B0" channel="5" address="22"/></Control>
+		<Control name="send0Level[23]" options="transmit receive"><MidiMessage status="#B0" channel="5" address="23"/></Control>
+		<Control name="send0Level[24]" options="transmit receive"><MidiMessage status="#B0" channel="5" address="24"/></Control>
+		<Control name="send0Level[25]" options="transmit receive"><MidiMessage status="#B0" channel="5" address="25"/></Control>
+		<Control name="send0Level[26]" options="transmit receive"><MidiMessage status="#B0" channel="5" address="26"/></Control>
+		<Control name="send0Level[27]" options="transmit receive"><MidiMessage status="#B0" channel="5" address="27"/></Control>
+		<Control name="send0Level[28]" options="transmit receive"><MidiMessage status="#B0" channel="5" address="28"/></Control>
+		<Control name="send0Level[29]" options="transmit receive"><MidiMessage status="#B0" channel="5" address="29"/></Control>
+		<Control name="send0Level[30]" options="transmit receive"><MidiMessage status="#B0" channel="5" address="30"/></Control>
+		<Control name="send0Level[31]" options="transmit receive"><MidiMessage status="#B0" channel="5" address="31"/></Control>
+
+		<!-- Send Slot 1 Level (CH 6, CC 0..31) -->
+		<Control name="send1Level[0]" options="transmit receive"><MidiMessage status="#B0" channel="6" address="0"/></Control>
+		<Control name="send1Level[1]" options="transmit receive"><MidiMessage status="#B0" channel="6" address="1"/></Control>
+		<Control name="send1Level[2]" options="transmit receive"><MidiMessage status="#B0" channel="6" address="2"/></Control>
+		<Control name="send1Level[3]" options="transmit receive"><MidiMessage status="#B0" channel="6" address="3"/></Control>
+		<Control name="send1Level[4]" options="transmit receive"><MidiMessage status="#B0" channel="6" address="4"/></Control>
+		<Control name="send1Level[5]" options="transmit receive"><MidiMessage status="#B0" channel="6" address="5"/></Control>
+		<Control name="send1Level[6]" options="transmit receive"><MidiMessage status="#B0" channel="6" address="6"/></Control>
+		<Control name="send1Level[7]" options="transmit receive"><MidiMessage status="#B0" channel="6" address="7"/></Control>
+		<Control name="send1Level[8]" options="transmit receive"><MidiMessage status="#B0" channel="6" address="8"/></Control>
+		<Control name="send1Level[9]" options="transmit receive"><MidiMessage status="#B0" channel="6" address="9"/></Control>
+		<Control name="send1Level[10]" options="transmit receive"><MidiMessage status="#B0" channel="6" address="10"/></Control>
+		<Control name="send1Level[11]" options="transmit receive"><MidiMessage status="#B0" channel="6" address="11"/></Control>
+		<Control name="send1Level[12]" options="transmit receive"><MidiMessage status="#B0" channel="6" address="12"/></Control>
+		<Control name="send1Level[13]" options="transmit receive"><MidiMessage status="#B0" channel="6" address="13"/></Control>
+		<Control name="send1Level[14]" options="transmit receive"><MidiMessage status="#B0" channel="6" address="14"/></Control>
+		<Control name="send1Level[15]" options="transmit receive"><MidiMessage status="#B0" channel="6" address="15"/></Control>
+		<Control name="send1Level[16]" options="transmit receive"><MidiMessage status="#B0" channel="6" address="16"/></Control>
+		<Control name="send1Level[17]" options="transmit receive"><MidiMessage status="#B0" channel="6" address="17"/></Control>
+		<Control name="send1Level[18]" options="transmit receive"><MidiMessage status="#B0" channel="6" address="18"/></Control>
+		<Control name="send1Level[19]" options="transmit receive"><MidiMessage status="#B0" channel="6" address="19"/></Control>
+		<Control name="send1Level[20]" options="transmit receive"><MidiMessage status="#B0" channel="6" address="20"/></Control>
+		<Control name="send1Level[21]" options="transmit receive"><MidiMessage status="#B0" channel="6" address="21"/></Control>
+		<Control name="send1Level[22]" options="transmit receive"><MidiMessage status="#B0" channel="6" address="22"/></Control>
+		<Control name="send1Level[23]" options="transmit receive"><MidiMessage status="#B0" channel="6" address="23"/></Control>
+		<Control name="send1Level[24]" options="transmit receive"><MidiMessage status="#B0" channel="6" address="24"/></Control>
+		<Control name="send1Level[25]" options="transmit receive"><MidiMessage status="#B0" channel="6" address="25"/></Control>
+		<Control name="send1Level[26]" options="transmit receive"><MidiMessage status="#B0" channel="6" address="26"/></Control>
+		<Control name="send1Level[27]" options="transmit receive"><MidiMessage status="#B0" channel="6" address="27"/></Control>
+		<Control name="send1Level[28]" options="transmit receive"><MidiMessage status="#B0" channel="6" address="28"/></Control>
+		<Control name="send1Level[29]" options="transmit receive"><MidiMessage status="#B0" channel="6" address="29"/></Control>
+		<Control name="send1Level[30]" options="transmit receive"><MidiMessage status="#B0" channel="6" address="30"/></Control>
+		<Control name="send1Level[31]" options="transmit receive"><MidiMessage status="#B0" channel="6" address="31"/></Control>
+
+		<!-- Track & Send Names (UTF-16 SysEx via JS Handler) -->
+		<Control name="chLabel[0]" type="textdisplay" options="transmit"/>
+		<Control name="chLabel[1]" type="textdisplay" options="transmit"/>
+		<Control name="chLabel[2]" type="textdisplay" options="transmit"/>
+		<Control name="chLabel[3]" type="textdisplay" options="transmit"/>
+		<Control name="chLabel[4]" type="textdisplay" options="transmit"/>
+		<Control name="chLabel[5]" type="textdisplay" options="transmit"/>
+		<Control name="chLabel[6]" type="textdisplay" options="transmit"/>
+		<Control name="chLabel[7]" type="textdisplay" options="transmit"/>
+		<Control name="chLabel[8]" type="textdisplay" options="transmit"/>
+		<Control name="chLabel[9]" type="textdisplay" options="transmit"/>
+		<Control name="chLabel[10]" type="textdisplay" options="transmit"/>
+		<Control name="chLabel[11]" type="textdisplay" options="transmit"/>
+		<Control name="chLabel[12]" type="textdisplay" options="transmit"/>
+		<Control name="chLabel[13]" type="textdisplay" options="transmit"/>
+		<Control name="chLabel[14]" type="textdisplay" options="transmit"/>
+		<Control name="chLabel[15]" type="textdisplay" options="transmit"/>
+		<Control name="chLabel[16]" type="textdisplay" options="transmit"/>
+		<Control name="chLabel[17]" type="textdisplay" options="transmit"/>
+		<Control name="chLabel[18]" type="textdisplay" options="transmit"/>
+		<Control name="chLabel[19]" type="textdisplay" options="transmit"/>
+		<Control name="chLabel[20]" type="textdisplay" options="transmit"/>
+		<Control name="chLabel[21]" type="textdisplay" options="transmit"/>
+		<Control name="chLabel[22]" type="textdisplay" options="transmit"/>
+		<Control name="chLabel[23]" type="textdisplay" options="transmit"/>
+		<Control name="chLabel[24]" type="textdisplay" options="transmit"/>
+		<Control name="chLabel[25]" type="textdisplay" options="transmit"/>
+		<Control name="chLabel[26]" type="textdisplay" options="transmit"/>
+		<Control name="chLabel[27]" type="textdisplay" options="transmit"/>
+		<Control name="chLabel[28]" type="textdisplay" options="transmit"/>
+		<Control name="chLabel[29]" type="textdisplay" options="transmit"/>
+		<Control name="chLabel[30]" type="textdisplay" options="transmit"/>
+		<Control name="chLabel[31]" type="textdisplay" options="transmit"/>
+		<Control name="send0Name[0]" type="textdisplay" options="transmit"/>
+		<Control name="send0Name[1]" type="textdisplay" options="transmit"/>
+		<Control name="send0Name[2]" type="textdisplay" options="transmit"/>
+		<Control name="send0Name[3]" type="textdisplay" options="transmit"/>
+		<Control name="send0Name[4]" type="textdisplay" options="transmit"/>
+		<Control name="send0Name[5]" type="textdisplay" options="transmit"/>
+		<Control name="send0Name[6]" type="textdisplay" options="transmit"/>
+		<Control name="send0Name[7]" type="textdisplay" options="transmit"/>
+		<Control name="send0Name[8]" type="textdisplay" options="transmit"/>
+		<Control name="send0Name[9]" type="textdisplay" options="transmit"/>
+		<Control name="send0Name[10]" type="textdisplay" options="transmit"/>
+		<Control name="send0Name[11]" type="textdisplay" options="transmit"/>
+		<Control name="send0Name[12]" type="textdisplay" options="transmit"/>
+		<Control name="send0Name[13]" type="textdisplay" options="transmit"/>
+		<Control name="send0Name[14]" type="textdisplay" options="transmit"/>
+		<Control name="send0Name[15]" type="textdisplay" options="transmit"/>
+		<Control name="send0Name[16]" type="textdisplay" options="transmit"/>
+		<Control name="send0Name[17]" type="textdisplay" options="transmit"/>
+		<Control name="send0Name[18]" type="textdisplay" options="transmit"/>
+		<Control name="send0Name[19]" type="textdisplay" options="transmit"/>
+		<Control name="send0Name[20]" type="textdisplay" options="transmit"/>
+		<Control name="send0Name[21]" type="textdisplay" options="transmit"/>
+		<Control name="send0Name[22]" type="textdisplay" options="transmit"/>
+		<Control name="send0Name[23]" type="textdisplay" options="transmit"/>
+		<Control name="send0Name[24]" type="textdisplay" options="transmit"/>
+		<Control name="send0Name[25]" type="textdisplay" options="transmit"/>
+		<Control name="send0Name[26]" type="textdisplay" options="transmit"/>
+		<Control name="send0Name[27]" type="textdisplay" options="transmit"/>
+		<Control name="send0Name[28]" type="textdisplay" options="transmit"/>
+		<Control name="send0Name[29]" type="textdisplay" options="transmit"/>
+		<Control name="send0Name[30]" type="textdisplay" options="transmit"/>
+		<Control name="send0Name[31]" type="textdisplay" options="transmit"/>
+		<Control name="send1Name[0]" type="textdisplay" options="transmit"/>
+		<Control name="send1Name[1]" type="textdisplay" options="transmit"/>
+		<Control name="send1Name[2]" type="textdisplay" options="transmit"/>
+		<Control name="send1Name[3]" type="textdisplay" options="transmit"/>
+		<Control name="send1Name[4]" type="textdisplay" options="transmit"/>
+		<Control name="send1Name[5]" type="textdisplay" options="transmit"/>
+		<Control name="send1Name[6]" type="textdisplay" options="transmit"/>
+		<Control name="send1Name[7]" type="textdisplay" options="transmit"/>
+		<Control name="send1Name[8]" type="textdisplay" options="transmit"/>
+		<Control name="send1Name[9]" type="textdisplay" options="transmit"/>
+		<Control name="send1Name[10]" type="textdisplay" options="transmit"/>
+		<Control name="send1Name[11]" type="textdisplay" options="transmit"/>
+		<Control name="send1Name[12]" type="textdisplay" options="transmit"/>
+		<Control name="send1Name[13]" type="textdisplay" options="transmit"/>
+		<Control name="send1Name[14]" type="textdisplay" options="transmit"/>
+		<Control name="send1Name[15]" type="textdisplay" options="transmit"/>
+		<Control name="send1Name[16]" type="textdisplay" options="transmit"/>
+		<Control name="send1Name[17]" type="textdisplay" options="transmit"/>
+		<Control name="send1Name[18]" type="textdisplay" options="transmit"/>
+		<Control name="send1Name[19]" type="textdisplay" options="transmit"/>
+		<Control name="send1Name[20]" type="textdisplay" options="transmit"/>
+		<Control name="send1Name[21]" type="textdisplay" options="transmit"/>
+		<Control name="send1Name[22]" type="textdisplay" options="transmit"/>
+		<Control name="send1Name[23]" type="textdisplay" options="transmit"/>
+		<Control name="send1Name[24]" type="textdisplay" options="transmit"/>
+		<Control name="send1Name[25]" type="textdisplay" options="transmit"/>
+		<Control name="send1Name[26]" type="textdisplay" options="transmit"/>
+		<Control name="send1Name[27]" type="textdisplay" options="transmit"/>
+		<Control name="send1Name[28]" type="textdisplay" options="transmit"/>
+		<Control name="send1Name[29]" type="textdisplay" options="transmit"/>
+		<Control name="send1Name[30]" type="textdisplay" options="transmit"/>
+		<Control name="send1Name[31]" type="textdisplay" options="transmit"/>
+	</Controls>
+
+	<Mappings>
+		<DeviceMapping device="MixerConsole" name="MixerMapping">
+			<PlacementBank target="RemoteBank" pagesize="32" name="ChannelBankElement">
+				<foreach variable="$ch" count="32">
+					<Strip>
+						<String control="chLabel[$ch]" param="label"/>
+						<Value control="monitor[$ch]" param="monitor"/>
+						<Value control="mute[$ch]" param="mute"/>
+						<Value control="volume[$ch]" param="volume"/>
+
+						<Bank target="Sends" name="SendsBankElement">
+							<Strip>
+								<String control="send0Name[$ch]" param="sendPort"/>
+								<Value control="send0Mute[$ch]" param="sendMute"/>
+								<Value control="send0Level[$ch]" param="sendlevel"/>
+							</Strip>
+							<Strip>
+								<String control="send1Name[$ch]" param="sendPort"/>
+								<Value control="send1Mute[$ch]" param="sendMute"/>
+								<Value control="send1Level[$ch]" param="sendlevel"/>
+							</Strip>
+						</Bank>
+					</Strip>
+				</foreach>
+			</PlacementBank>
+		</DeviceMapping>
+	</Mappings>
+
+</ControlSurface>

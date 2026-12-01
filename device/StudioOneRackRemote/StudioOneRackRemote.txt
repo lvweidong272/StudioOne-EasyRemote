@@ -1,0 +1,7 @@
+StudioOneRackRemote - Universal 32-Channel Control Surface
+Supports Studio One 6 / 7 / 8 and Fender Studio Pro.
+
+Setup:
+1. Run the installer (setup.py) to enable virtual MIDI and copy this device.
+2. In DAW Options -> External Devices -> Add -> Custom -> StudioOneRackRemote.
+3. Set BOTH "Receive From" and "Send To" to "StudioOneRackRemote".

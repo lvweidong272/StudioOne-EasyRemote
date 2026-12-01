@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DeviceDefinition
+	vendor="Custom"
+	name="StudioOneRackRemote"
+
+	classID="{9C4E7A21-5B8D-4F12-A3E6-8D90C1B2E4F5}"
+	category="Surface"
+
+	nativeCode="JSControlSurfaceDevice"
+	classFile="StudioOneRackMidiDevice.js"
+	classFile.functionName="createStudioOneRackDeviceInstance"
+
+	surfaceFile="StudioOneRackRemote.surface.xml"
+	surfacePlacementSize="32"
+	scriptFile="StudioOneRackComponent.js"
+	scriptFile.functionName="createStudioOneRackComponentInstance"
+
+	imageFile="StudioOneRackRemote.png"
+	textFile="StudioOneRackRemote.txt"
+
+	feedbackSupported="1"
+	detectorPortName="StudioOneRackRemote"
+	/>

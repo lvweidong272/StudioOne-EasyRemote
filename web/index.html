@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="机架控制台" />
+  <title>Studio One 无线机架控制台</title>
+  <style>
+    :root {
+      --bg-0: #06090f;
+      --bg-grad: radial-gradient(1200px 680px at 8% -10%, rgba(14, 165, 233, 0.16), transparent 60%),
+                 radial-gradient(900px 620px at 95% 105%, rgba(16, 185, 129, 0.13), transparent 58%),
+                 linear-gradient(180deg, #0a0f1a 0%, #06090f 100%);
+      --card-bg: rgba(16, 22, 34, 0.8);
+      --card-bg-2: rgba(23, 32, 49, 0.74);
+      --card-inner: rgba(9, 13, 22, 0.58);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hi: rgba(255, 255, 255, 0.16);
+      --text: #f8fafc;
+      --text-2: #cbd5e1;
+      --muted: #8294b0;
+      --blue: #38bdf8;
+      --blue-deep: #0284c7;
+      --blue-glow: rgba(56, 189, 248, 0.36);
+      --green: #10b981;
+      --green-glow: rgba(16, 185, 129, 0.42);
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --radius: 24px;
+      --shadow-card: 0 20px 50px -20px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+    }
+
+    body[data-theme="neon"] {
+      --bg-0: #090612;
+      --bg-grad: radial-gradient(1100px 700px at 10% 0%, rgba(139, 92, 246, 0.24), transparent 60%),
+                 radial-gradient(950px 680px at 92% 95%, rgba(236, 72, 153, 0.2), transparent 58%),
+                 linear-gradient(180deg, #110b22 0%, #070510 100%);
+      --card-bg: rgba(22, 16, 40, 0.8);
+      --card-bg-2: rgba(34, 24, 58, 0.74);
+      --card-inner: rgba(12, 8, 24, 0.62);
+      --blue: #a78bfa;
+      --blue-deep: #7c3aed;
+      --blue-glow: rgba(167, 139, 250, 0.42);
+    }
+
+    body[data-theme="light"] {
+      --bg-0: #eef2f7;
+      --bg-grad: radial-gradient(1000px 620px at 10% -10%, rgba(56, 189, 248, 0.18), transparent 60%),
+                 radial-gradient(900px 600px at 95% 105%, rgba(16, 185, 129, 0.14), transparent 58%),
+                 linear-gradient(180deg, #f4f7fb 0%, #e7edf5 100%);
+      --card-bg: rgba(255, 255, 255, 0.86);
+      --card-bg-2: rgba(241, 245, 249, 0.92);
+      --card-inner: rgba(241, 245, 249, 0.8);
+      --border: rgba(15, 23, 42, 0.09);
+      --border-hi: rgba(15, 23, 42, 0.16);
+      --text: #0f172a;
+      --text-2: #334155;
+      --muted: #64748b;
+      --shadow-card: 0 18px 40px -22px rgba(15, 23, 42, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+    input, select { user-select: text; -webkit-user-select: text; }
+
+    html, body {
+      margin: 0; padding: 0; min-height: 100%;
+      background: var(--bg-0); background-image: var(--bg-grad); background-attachment: fixed;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Microsoft YaHei", sans-serif;
+      overscroll-behavior: none; touch-action: manipulation;
+    }
+
+    .app {
+      min-height: 100dvh; max-width: 1120px; margin: 0 auto;
+      padding: calc(36px + env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+      display: flex; flex-direction: column; justify-content: center; gap: 18px;
+    }
+
+    /* Header */
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 2px 4px; }
+    .brand { display: flex; align-items: center; gap: 13px; }
+    .brand-icon {
+      width: 44px; height: 44px; border-radius: 14px;
+      background: linear-gradient(140deg, #38bdf8 0%, #2563eb 65%, #4f46e5 100%);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      flex-shrink: 0;
+    }
+    .brand h1 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.2px; }
+    .brand .sub { font-size: 12px; color: var(--muted); margin-top: 2px; font-weight: 500; }
+    .topbar-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; border-radius: 999px;
+      background: var(--card-bg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border); font-size: 13px; font-weight: 600; color: var(--text);
+      cursor: pointer; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease;
+    }
+    .pill:active { transform: scale(0.95); }
+
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 10px var(--amber); flex-shrink: 0; }
+    .dot.live { background: var(--green); box-shadow: 0 0 12px var(--green); animation: pulseDot 2.2s ease-in-out infinite; }
+    .dot.err { background: var(--red); box-shadow: 0 0 10px var(--red); }
+    @keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.55; transform: scale(0.88); } }
+
+    /* Main Grid */
+    .rack-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 820px) { .rack-grid { grid-template-columns: 380px 1fr; align-items: stretch; } }
+
+    .card {
+      position: relative; overflow: hidden; background: var(--card-bg);
+      backdrop-filter: blur(22px) saturate(1.3); -webkit-backdrop-filter: blur(22px) saturate(1.3);
+      border: 1px solid var(--border); border-radius: var(--radius); padding: 20px;
+      display: flex; flex-direction: column; gap: 15px; box-shadow: var(--shadow-card);
+    }
+    .card-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .card-title { font-size: 14px; font-weight: 700; color: var(--text-2); letter-spacing: 0.4px; display: flex; align-items: center; gap: 8px; }
+    .tag-subtle { font-size: 12px; font-weight: 600; color: var(--muted); padding: 4px 10px; border-radius: 999px; background: var(--card-inner); border: 1px solid var(--border); }
+
+    /* Hero Broadcast Switch */
+    .hero-btn {
+      position: relative; width: 100%; min-height: 186px; flex: 1; border-radius: 20px;
+      border: 1.5px solid var(--border-hi);
+      background: linear-gradient(165deg, var(--card-bg-2) 0%, var(--card-inner) 100%);
+      color: var(--text); display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 11px; padding: 22px 18px; cursor: pointer; overflow: hidden;
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 30px rgba(0, 0, 0, 0.24);
+    }
+    .hero-btn:active { transform: scale(0.968); }
+    .hero-btn.active {
+      background: linear-gradient(145deg, #047857 0%, #059669 42%, #0284c7 100%);
+      border-color: rgba(167, 243, 208, 0.85); color: #ffffff;
+      box-shadow: 0 14px 44px var(--green-glow), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+    }
+    .hero-icon-wrap {
+      width: 72px; height: 72px; border-radius: 50%; background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12); display: flex; align-items: center; justify-content: center;
+    }
+    .hero-btn.active .hero-icon-wrap { background: rgba(255, 255, 255, 0.22); border-color: rgba(255, 255, 255, 0.45); box-shadow: 0 0 0 10px rgba(255, 255, 255, 0.08); }
+    .hero-status { font-size: 26px; font-weight: 800; letter-spacing: 0.6px; }
+    .hero-desc { font-size: 12.5px; color: var(--muted); text-align: center; line-height: 1.45; max-width: 270px; }
+    .hero-btn.active .hero-desc { color: rgba(255, 255, 255, 0.92); }
+    .hero-badge {
+      position: absolute; top: 13px; right: 13px; padding: 4px 11px; border-radius: 999px;
+      font-size: 11px; font-weight: 800; background: rgba(0, 0, 0, 0.28); color: var(--muted);
+    }
+    .hero-btn.active .hero-badge { background: rgba(255, 255, 255, 0.22); color: #ffffff; }
+
+    /* Faders */
+    .fader-box {
+      background: var(--card-inner); border: 1px solid var(--border); border-radius: 16px;
+      padding: 13px 15px; display: flex; flex-direction: column; gap: 11px;
+    }
+    .fader-row { display: flex; flex-direction: column; gap: 6px; }
+    .fader-head { display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; font-weight: 600; color: var(--text-2); }
+    .fader-val-wrap { display: inline-flex; align-items: center; gap: 8px; }
+    .fader-val { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--blue); min-width: 72px; text-align: right; }
+    .zero-btn {
+      font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      border: 1px solid var(--border-hi); background: var(--card-bg-2); color: var(--text-2); cursor: pointer;
+    }
+    .zero-btn:active { transform: scale(0.92); }
+
+    input[type="range"] {
+      -webkit-appearance: none; appearance: none; width: 100%; height: 8px; border-radius: 999px;
+      background: rgba(148, 163, 184, 0.22); outline: none; cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 22px; height: 22px; border-radius: 50%;
+      background: #ffffff; border: 3px solid var(--blue); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Vocal Grid */
+    .vocal-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 12px; flex: 1; align-content: start;
+    }
+    .pad-btn {
+      position: relative; min-height: 114px; border-radius: 20px; border: 1.5px solid var(--border-hi);
+      background: linear-gradient(160deg, var(--card-bg-2) 0%, var(--card-inner) 100%);
+      color: var(--text); padding: 16px 14px; cursor: pointer;
+      display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 10px;
+      text-align: left;
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .pad-btn:active { transform: scale(0.95); }
+    .pad-btn.active {
+      background: linear-gradient(145deg, var(--blue) 0%, var(--blue-deep) 100%);
+      border-color: rgba(255, 255, 255, 0.55); color: #ffffff;
+      box-shadow: 0 12px 32px var(--blue-glow), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+    }
+    .pad-top { width: 100%; display: flex; align-items: center; justify-content: space-between; }
+    .pad-idx { font-size: 11px; font-weight: 700; opacity: 0.65; }
+    .pad-led { width: 10px; height: 10px; border-radius: 50%; background: rgba(148, 163, 184, 0.35); }
+    .pad-btn.active .pad-led { background: #ffffff; box-shadow: 0 0 12px #ffffff; }
+    .pad-name { font-size: 20px; font-weight: 800; line-height: 1.2; word-break: break-word; }
+    .pad-sub { font-size: 11.5px; opacity: 0.72; font-weight: 600; }
+
+    .vocal-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding-top: 4px; }
+    .btn-action {
+      display: inline-flex; align-items: center; gap: 7px; padding: 10px 16px; border-radius: 14px;
+      border: 1px solid var(--border-hi); background: var(--card-bg-2); color: var(--text);
+      font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .btn-action.danger { border-color: rgba(239, 68, 68, 0.4); color: #fca5a5; background: rgba(239, 68, 68, 0.12); }
+    body[data-theme="light"] .btn-action.danger { color: #b91c1c; background: rgba(239, 68, 68, 0.1); }
+    .btn-action.primary { border-color: rgba(56, 189, 248, 0.5); color: #fff; background: linear-gradient(135deg, var(--blue), var(--blue-deep)); }
+    .btn-action:active { transform: scale(0.96); }
+
+    /* Modal / Track Manager Drawer */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(2, 6, 16, 0.7); backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; padding: 18px; z-index: 999;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: min(720px, 100%); max-height: 88dvh; overflow: hidden;
+      background: var(--bg-0); border: 1px solid var(--border-hi); border-radius: 24px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65); display: flex; flex-direction: column;
+    }
+    .modal-head {
+      padding: 18px 22px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .modal-head h2 { margin: 0; font-size: 17px; font-weight: 800; }
+    .modal-body { padding: 18px 22px; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; }
+
+    .setting-section {
+      background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px;
+      padding: 14px 16px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .setting-section h3 { margin: 0; font-size: 13.5px; font-weight: 800; color: var(--text-2); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .setting-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13.5px; }
+    .setting-row select, .search-input {
+      background: var(--card-inner); color: var(--text); border: 1px solid var(--border-hi);
+      border-radius: 10px; padding: 8px 12px; font-size: 13px; font-weight: 600; outline: none;
+    }
+    .search-input { width: 100%; }
+
+    .track-list { display: flex; flex-direction: column; gap: 8px; max-height: 310px; overflow-y: auto; padding-right: 4px; }
+    .track-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border-radius: 12px; background: var(--card-inner); border: 1px solid var(--border);
+    }
+    .track-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .track-title { font-size: 13.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .track-sends { font-size: 11.5px; color: var(--muted); }
+    .role-badge {
+      font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+      background: rgba(148, 163, 184, 0.2); color: var(--text-2);
+    }
+    .role-badge.vocal { background: rgba(56, 189, 248, 0.18); color: var(--blue); }
+    .role-badge.accompaniment { background: rgba(16, 185, 129, 0.2); color: var(--green); }
+    .role-badge.fx { background: rgba(245, 158, 11, 0.18); color: var(--amber); }
+
+    .vis-btn {
+      padding: 6px 13px; border-radius: 999px; border: 1px solid var(--border-hi);
+      font-size: 12px; font-weight: 700; cursor: pointer; flex-shrink: 0;
+      background: var(--card-bg-2); color: var(--muted);
+    }
+    .vis-btn.shown { background: rgba(16, 185, 129, 0.2); border-color: rgba(16, 185, 129, 0.55); color: var(--green); }
+
+    .empty-hint {
+      grid-column: 1 / -1; text-align: center; padding: 36px 16px; color: var(--muted);
+      border: 1px dashed var(--border-hi); border-radius: 18px; font-size: 14px; line-height: 1.7;
+    }
+  </style>
+</head>
+<body data-theme="obsidian">
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round">
+            <line x1="6" y1="4" x2="6" y2="20"/><circle cx="6" cy="9" r="2.2" fill="#fff"/>
+            <line x1="12" y1="4" x2="12" y2="20"/><circle cx="12" cy="15" r="2.2" fill="#fff"/>
+            <line x1="18" y1="4" x2="18" y2="20"/><circle cx="18" cy="11" r="2.2" fill="#fff"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Studio One 机架控制台</h1>
+          <div class="sub" id="subInfo">支持 Studio One 6/7/8 &amp; Fender Studio Pro · 32 轨智能同步</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="pill" id="statusPill" onclick="requestSync()">
+          <span class="dot" id="connDot"></span>
+          <span id="connText">等待 DAW 连接…</span>
+        </button>
+        <button class="pill" onclick="cycleTheme()" id="themeBtn">主题：曜石黑</button>
+        <button class="pill" onclick="openSettings()">⚙ 轨道管理</button>
+      </div>
+    </header>
+
+    <main class="rack-grid">
+      <!-- Left: Inner-Audio / Others-Hear Broadcast Switch & Faders -->
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title">内放广播控制</div>
+          <span class="tag-subtle" id="othersRouteTag">伴奏 → 别人</span>
+        </div>
+
+        <button class="hero-btn" id="heroBtn" onclick="toggleOthers()">
+          <span class="hero-badge" id="heroBadge">OFF</span>
+          <div class="hero-icon-wrap" id="heroIcon"></div>
+          <div class="hero-status" id="heroStatus">别人听不见</div>
+          <div class="hero-desc" id="heroDesc">点击开启内放发送，让队友/直播间听到你的伴奏或电脑声音</div>
+        </button>
+
+        <div class="fader-box">
+          <div class="fader-row">
+            <div class="fader-head">
+              <span id="accVolLabel">伴奏音量</span>
+              <span class="fader-val-wrap">
+                <span class="fader-val" id="accVolVal">100% (0 dB)</span>
+                <button class="zero-btn" onclick="resetAccVol()">0 dB</button>
+              </span>
+            </div>
+            <input type="range" id="accVolSlider" min="0" max="127" value="96" />
+          </div>
+
+          <div class="fader-row">
+            <div class="fader-head">
+              <span id="sendVolLabel">发给别人音量</span>
+              <span class="fader-val-wrap">
+                <span class="fader-val" id="sendVolVal">100% (0 dB)</span>
+                <button class="zero-btn" onclick="resetSendVol()">0 dB</button>
+              </span>
+            </div>
+            <input type="range" id="sendVolSlider" min="0" max="127" value="96" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Vocal Rack Track Switcher -->
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title">人声 / 效果轨道切换</div>
+          <span class="tag-subtle" id="modeBadge">单选互斥模式</span>
+        </div>
+
+        <div class="vocal-grid" id="vocalGrid"></div>
+
+        <div class="vocal-footer">
+          <button class="btn-action" id="exclToggleBtn" onclick="toggleExclusive()">切换模式：单选互斥</button>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn-action" onclick="openSettings()">显示 / 隐藏轨道</button>
+            <button class="btn-action danger" onclick="muteAllVocals()">一键闭麦</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 32-Track Smart Manager & Settings Modal -->
+  <div class="modal-backdrop" id="settingsModal" onclick="if(event.target===this)closeSettings()">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>轨道智能识别与管理（支持 32 轨）</h2>
+        <button class="pill" onclick="closeSettings()">关闭</button>
+      </div>
+      <div class="modal-body">
+        <div class="setting-section">
+          <h3>
+            <span>内放开关（别人听到）绑定目标</span>
+            <button class="btn-action primary" style="padding:6px 12px;font-size:12px;" onclick="runSmartDetect()">✨ 一键智能识别全部轨道</button>
+          </h3>
+          <div class="setting-row">
+            <span>伴奏 / 来源轨道</span>
+            <select id="othersChSelect" onchange="saveOthersTarget()"></select>
+          </div>
+          <div class="setting-row">
+            <span>控制发送槽位（Send）</span>
+            <select id="othersSlotSelect" onchange="saveOthersTarget()">
+              <option value="">自动识别（推荐）</option>
+              <option value="0">发送槽 1（Send 1）</option>
+              <option value="1">发送槽 2（Send 2）</option>
+            </select>
+          </div>
+          <div class="setting-row">
+            <span>反转内放开关方向（如果显示与 DAW 相反）</span>
+            <button class="vis-btn" id="invertBtn" onclick="toggleInvert()">未反转</button>
+          </div>
+        </div>
+
+        <div class="setting-section">
+          <h3>
+            <span>所有已同步轨道（可手动隐藏 / 强制显示）</span>
+            <span class="tag-subtle" id="trackCountTag">0 轨</span>
+          </h3>
+          <input class="search-input" id="trackSearch" type="text" placeholder="搜索轨道名称（例如：聊天、唱歌、FX、混响…）" oninput="renderTrackManager()" />
+          <div class="track-list" id="trackList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const S1_UNITY_CC = 96; // Studio One / Fender Studio Pro 0 dB = MIDI CC 96
+    const THEMES = [
+      { id: "obsidian", label: "主题：曜石黑" },
+      { id: "neon",     label: "主题：霓虹紫" },
+      { id: "light",    label: "主题：浅霜白" },
+    ];
+
+    let appState = null;
+    let sse = null;
+    let dragAccVol = false;
+    let dragSendVol = false;
+
+    function initTheme() {
+      const saved = localStorage.getItem("s1_rack_theme") || "obsidian";
+      applyTheme(saved);
+    }
+    function applyTheme(id) {
+      const found = THEMES.find(t => t.id === id) || THEMES[0];
+      document.body.dataset.theme = found.id;
+      document.getElementById("themeBtn").textContent = found.label;
+      localStorage.setItem("s1_rack_theme", found.id);
+    }
+    function cycleTheme() {
+      const cur = document.body.dataset.theme || "obsidian";
+      const idx = THEMES.findIndex(t => t.id === cur);
+      applyTheme(THEMES[(idx + 1) % THEMES.length].id);
+    }
+
+    function ccToCalibratedLabel(cc) {
+      const v = Math.max(0, Math.min(127, Number(cc) || 0));
+      if (v === 0) return "0% (-∞)";
+      if (v === S1_UNITY_CC) return "100% (0 dB)";
+      if (v < S1_UNITY_CC) {
+        const pct = Math.round((v / S1_UNITY_CC) * 100);
+        return `${pct}%`;
+      }
+      const boostPct = 100 + Math.round(((v - S1_UNITY_CC) / (127 - S1_UNITY_CC)) * 10);
+      const db = (((v - S1_UNITY_CC) / (127 - S1_UNITY_CC)) * 10).toFixed(1);
+      return `${boostPct}% (+${db} dB)`;
+    }
+
+    async function postApi(url, body = {}) {
+      try {
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        });
+        const data = await res.json();
+        if (data && data.state) {
+          appState = data.state;
+          render();
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function toggleOthers() {
+      if (appState) {
+        appState.others_hear = !appState.others_hear;
+        render();
+      }
+      postApi("/api/others_hear", { toggle: true });
+    }
+
+    function switchTrack(chIdx) {
+      postApi("/api/switch_track", { channel: chIdx });
+    }
+
+    function muteAllVocals() {
+      postApi("/api/mute_all_vocals", {});
+    }
+
+    function toggleExclusive() {
+      if (!appState) return;
+      postApi("/api/settings", { exclusive_mode: !appState.exclusive_mode });
+    }
+
+    function toggleInvert() {
+      if (!appState) return;
+      postApi("/api/settings", { invert_send_mute: !appState.invert_send_mute });
+    }
+
+    function toggleTrackVis(chIdx, nextVisible) {
+      postApi("/api/track_visibility", { channel: chIdx, visible: nextVisible });
+    }
+
+    function runSmartDetect() {
+      postApi("/api/smart_detect", {});
+    }
+
+    function requestSync() {
+      postApi("/api/sync", {});
+    }
+
+    function saveOthersTarget() {
+      const chVal = document.getElementById("othersChSelect").value;
+      const slotVal = document.getElementById("othersSlotSelect").value;
+      postApi("/api/settings", {
+        others_channel: chVal === "" ? null : Number(chVal),
+        others_send_slot: slotVal === "" ? null : Number(slotVal),
+      });
+    }
+
+    function resetAccVol() {
+      if (!appState) return;
+      const ch = appState.others_target.channel;
+      document.getElementById("accVolSlider").value = S1_UNITY_CC;
+      document.getElementById("accVolVal").textContent = ccToCalibratedLabel(S1_UNITY_CC);
+      postApi("/api/volume", { channel: ch, value: S1_UNITY_CC });
+    }
+
+    function resetSendVol() {
+      if (!appState) return;
+      const ch = appState.others_target.channel;
+      const slot = appState.others_target.send_slot;
+      document.getElementById("sendVolSlider").value = S1_UNITY_CC;
+      document.getElementById("sendVolVal").textContent = ccToCalibratedLabel(S1_UNITY_CC);
+      postApi("/api/send_level", { channel: ch, slot, value: S1_UNITY_CC });
+    }
+
+    function openSettings() {
+      document.getElementById("settingsModal").classList.add("open");
+      renderTrackManager();
+    }
+    function closeSettings() {
+      document.getElementById("settingsModal").classList.remove("open");
+    }
+
+    function render() {
+      if (!appState) return;
+      const dot = document.getElementById("connDot");
+      const connText = document.getElementById("connText");
+      if (!appState.midi_ready) {
+        dot.className = "dot err";
+        connText.textContent = "未检测到 loopMIDI 驱动";
+      } else if (appState.connected) {
+        dot.className = "dot live";
+        connText.textContent = "DAW 已实时同步";
+      } else {
+        dot.className = "dot";
+        connText.textContent = "等待 DAW 连接（点击重连）";
+      }
+
+      const tgt = appState.others_target || { channel: 0, channel_name: "伴奏", send_slot: 0, send_name: "别人", send_level: 96 };
+      document.getElementById("othersRouteTag").textContent = `${tgt.channel_name} → ${tgt.send_name}`;
+      document.getElementById("accVolLabel").textContent = `${tgt.channel_name} 音量`;
+      document.getElementById("sendVolLabel").textContent = `发给 ${tgt.send_name} 音量`;
+
+      // Hero button
+      const hero = document.getElementById("heroBtn");
+      const on = !!appState.others_hear;
+      hero.classList.toggle("active", on);
+      document.getElementById("heroBadge").textContent = on ? "ON AIR" : "OFF";
+      document.getElementById("heroStatus").textContent = on ? "别人听得到" : "别人听不见";
+      document.getElementById("heroDesc").textContent = on
+        ? `内放已开启：${tgt.channel_name} 正在通过「${tgt.send_name}」发送`
+        : "点击开启内放发送，让队友/直播间听到你的伴奏或电脑声音";
+      document.getElementById("heroIcon").innerHTML = on
+        ? '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>'
+        : '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
+
+      // Faders
+      const allMap = new Map((appState.all_channels || []).map(c => [c.index, c]));
+      const accObj = allMap.get(tgt.channel);
+      if (!dragAccVol && accObj) {
+        document.getElementById("accVolSlider").value = accObj.volume;
+        document.getElementById("accVolVal").textContent = ccToCalibratedLabel(accObj.volume);
+      }
+      if (!dragSendVol) {
+        document.getElementById("sendVolSlider").value = tgt.send_level;
+        document.getElementById("sendVolVal").textContent = ccToCalibratedLabel(tgt.send_level);
+      }
+
+      // Mode badges
+      const excl = !!appState.exclusive_mode;
+      document.getElementById("modeBadge").textContent = excl ? "单选互斥模式" : "多轨自由叠加";
+      document.getElementById("exclToggleBtn").textContent = excl ? "切换模式：单选互斥" : "切换模式：多轨叠加";
+
+      // Vocal pads
+      const grid = document.getElementById("vocalGrid");
+      const vIds = appState.vocal_indices || [];
+      if (!vIds.length) {
+        grid.innerHTML = `<div class="empty-hint">暂无显示的人声轨道。<br/>请点击右上角 <b>⚙ 轨道管理</b> 勾选要显示的轨道，或点击 <b>一键智能识别</b>。</div>`;
+      } else {
+        grid.innerHTML = vIds.map(idx => {
+          const ch = allMap.get(idx);
+          if (!ch) return "";
+          const active = !!ch.monitor;
+          const sendHint = ch.send0_name ? `发送: ${escapeHtml(ch.send0_name)}` : "输入监听";
+          return `
+            <button class="pad-btn ${active ? "active" : ""}" onclick="switchTrack(${idx})">
+              <div class="pad-top">
+                <span class="pad-idx">#${idx + 1}</span>
+                <span class="pad-led"></span>
+              </div>
+              <div class="pad-name">${escapeHtml(ch.name)}</div>
+              <div class="pad-sub">${active ? "监听已开启" : sendHint}</div>
+            </button>
+          `;
+        }).join("");
+      }
+
+      if (document.getElementById("settingsModal").classList.contains("open")) {
+        renderTrackManager();
+      }
+    }
+
+    function renderTrackManager() {
+      if (!appState) return;
+      const named = (appState.channels || []).filter(c => c.name && c.name.trim());
+      document.getElementById("trackCountTag").textContent = `已识别 ${named.length} 轨`;
+
+      // Populate others channel dropdown
+      const chSel = document.getElementById("othersChSelect");
+      const curCh = appState.others_channel;
+      chSel.innerHTML = `<option value="">自动识别（推荐）</option>` + named.map(c =>
+        `<option value="${c.index}" ${curCh === c.index ? "selected" : ""}>#${c.index + 1} ${escapeHtml(c.name)}</option>`
+      ).join("");
+      document.getElementById("othersSlotSelect").value = appState.others_send_slot === null || appState.others_send_slot === undefined ? "" : String(appState.others_send_slot);
+
+      const invBtn = document.getElementById("invertBtn");
+      invBtn.classList.toggle("shown", !!appState.invert_send_mute);
+      invBtn.textContent = appState.invert_send_mute ? "已反转" : "未反转";
+
+      const kw = (document.getElementById("trackSearch").value || "").trim().toLowerCase();
+      const filtered = named.filter(c => !kw || c.name.toLowerCase().includes(kw) || (c.send0_name || "").toLowerCase().includes(kw));
+      const roleLabels = { vocal: "智能识别: 人声", accompaniment: "智能识别: 伴奏", fx: "智能识别: 效果/总线" };
+      const list = document.getElementById("trackList");
+
+      if (!filtered.length) {
+        list.innerHTML = `<div style="text-align:center;color:var(--muted);padding:18px;">没有匹配的轨道</div>`;
+        return;
+      }
+      list.innerHTML = filtered.map(c => {
+        const shown = !!c.visible_in_vocals;
+        const sends = [c.send0_name ? `Send1: ${c.send0_name}` : "", c.send1_name ? `Send2: ${c.send1_name}` : ""].filter(Boolean).join(" · ") || "无发送槽";
+        const isAcc = appState.others_target && appState.others_target.channel === c.index;
+        return `
+          <div class="track-item">
+            <div class="track-meta">
+              <div class="track-title">
+                <span>#${c.index + 1} ${escapeHtml(c.name)}</span>
+                <span class="role-badge ${c.role}">${roleLabels[c.role] || c.role}</span>
+                ${isAcc ? '<span class="role-badge accompaniment">内放绑定轨</span>' : ""}
+              </div>
+              <div class="track-sends">${escapeHtml(sends)}</div>
+            </div>
+            ${isAcc
+              ? `<span class="tag-subtle">内放专用</span>`
+              : `<button class="vis-btn ${shown ? "shown" : ""}" onclick="toggleTrackVis(${c.index}, ${!shown})">${shown ? "显示中" : "已隐藏"}</button>`
+            }
+          </div>
+        `;
+      }).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, s => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[s]));
+    }
+
+    // Fader bindings with throttling
+    function bindFaders() {
+      const accEl = document.getElementById("accVolSlider");
+      const sendEl = document.getElementById("sendVolSlider");
+      let tAcc = 0, tSend = 0;
+
+      accEl.addEventListener("pointerdown", () => { dragAccVol = true; });
+      accEl.addEventListener("pointerup", () => { dragAccVol = false; });
+      accEl.addEventListener("input", () => {
+        const v = Number(accEl.value);
+        document.getElementById("accVolVal").textContent = ccToCalibratedLabel(v);
+        const now = Date.now();
+        if (now - tAcc > 28 && appState) {
+          tAcc = now;
+          postApi("/api/volume", { channel: appState.others_target.channel, value: v });
+        }
+      });
+      accEl.addEventListener("change", () => {
+        dragAccVol = false;
+        if (appState) postApi("/api/volume", { channel: appState.others_target.channel, value: Number(accEl.value) });
+      });
+
+      sendEl.addEventListener("pointerdown", () => { dragSendVol = true; });
+      sendEl.addEventListener("pointerup", () => { dragSendVol = false; });
+      sendEl.addEventListener("input", () => {
+        const v = Number(sendEl.value);
+        document.getElementById("sendVolVal").textContent = ccToCalibratedLabel(v);
+        const now = Date.now();
+        if (now - tSend > 28 && appState) {
+          tSend = now;
+          postApi("/api/send_level", { channel: appState.others_target.channel, slot: appState.others_target.send_slot, value: v });
+        }
+      });
+      sendEl.addEventListener("change", () => {
+        dragSendVol = false;
+        if (appState) postApi("/api/send_level", { channel: appState.others_target.channel, slot: appState.others_target.send_slot, value: Number(sendEl.value) });
+      });
+    }
+
+    function connectSSE() {
+      if (sse) sse.close();
+      sse = new EventSource("/api/events");
+      sse.onmessage = (ev) => {
+        try {
+          appState = JSON.parse(ev.data);
+          render();
+        } catch (e) {}
+      };
+      sse.onerror = () => {
+        document.getElementById("connDot").className = "dot err";
+        document.getElementById("connText").textContent = "与本地服务断开，重连中…";
+      };
+    }
+
+    initTheme();
+    bindFaders();
+    connectSSE();
+  </script>
+</body>
+</html>
